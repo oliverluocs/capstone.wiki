@@ -1,0 +1,122 @@
+First, you must have these libraries installed by using the install.packages function.
+
+    library(keras)
+    library(mlbench)
+    library(dplyr)
+    library(magrittr)
+    library(neuralnet)
+
+Then we can load and prepare the data from the mlbench library.
+
+    data("BostonHousing")
+    data <- BostonHousing
+    str(data)
+    data %<>% mutate_if(is.factor, as.numeric)
+
+Now we can Visualize the neural network by creating an ANN chart.
+
+    n <- neuralnet(medv ~ crim+zn+indus+chas+nox+rm+age+dis+rad+tax+ptratio+b+lstat,
+               data = data, 
+               hidden = c(10,5),  
+               linear.output = F,  
+               lifesign = 'full',
+               rep=1)
+
+After defining the model we can plot it.
+
+    plot(n,
+     col.hidden = 'darkgreen',
+     col.hidden.synapse = 'darkgreen',
+     show.weights = F,
+     information = F,
+     fill = 'lightblue')
+
+Then we can convert the dataset to a matrix table
+
+    data <- as.matrix(data)
+    dimnames(data) <- NULL
+
+After that, we will split the dataset into the training set and the testing set. The training set consists of 70% of the data and is used to train our model, while the testing set consists of 30% of the data and is used to test our model.
+
+    set.seed(1234) # let dataset random select the training data and testing data
+    ind <- sample(2, nrow(data), replace = T, prob = c(.7, .3))  
+    training <- data[ind==1,1:13]  
+    test <- data[ind==2, 1:13]   
+    trainingtarget <- data[ind==1, 14] 
+    testtarget <- data[ind==2, 14]
+
+Now we will normalize the training set and the testing set.
+
+    m <- colMeans(training) 
+    s <- apply(training, 2, sd) 
+    training <- scale(training, center = m, scale = s)  
+    test <- scale(test, center = m, scale = s)
+
+Now we will create the model.
+
+    model <- keras_model_sequential()
+    model %>% #1 -- use 1 hidden layer with 5 neurons, input with 13 neurons(13 variables- columns)
+      layer_dense(units = 5, activation = 'relu', input_shape = c(13)) %>%  # Applies the rectified linear unit (relu) activation function.
+      layer_dense(units = 1) # ouput 1 neuron
+
+    model %>% #2 -- use 2 hidden layer with 10 and 5 neurons, input with 13 neurons(13 variables- columns)
+      layer_dense(units = 10, activation = 'relu', input_shape = c(13)) %>%  # Applies the rectified linear unit (relu) activation function.
+      layer_dense(units=5, activation = 'relu') %>%
+      layer_dense(units = 1) # ouput 1 neuron
+
+    model %>% # 3 -- use 3 layers
+      layer_dense(units = 100, activation = 'relu', input_shape = c(13)) %>%
+      layer_dense(units = 50, activation = 'relu') %>%
+     layer_dense(units = 20, activation = 'relu') %>%
+      layer_dense(units = 1)
+
+    model %>% # 4 -- use 3 layers with dropout
+      layer_dense(units = 100, activation = 'relu', input_shape = c(13)) %>%
+      layer_dropout(rate=0.4) %>%  # 40% of 100 neurons will be dropped which means won't be used in trainging
+      layer_dense(units = 50, activation = 'relu') %>%
+      layer_dropout(rate=0.3) %>%
+      layer_dense(units = 20, activation = 'relu') %>%
+     layer_dropout(rate=0.2) %>%
+      layer_dense(units = 1)
+
+    model %>% #5 -- use 4 layers with dropout
+      layer_dense(units = 300, activation = 'relu', input_shape = c(13)) %>%
+      layer_dropout(rate=0.4) %>%
+      layer_dense(units = 150, activation = 'relu') %>%
+      layer_dropout(rate=0.35) %>%
+      layer_dense(units = 50, activation = 'relu') %>%
+      layer_dropout(rate=0.3) %>%
+      layer_dense(units = 20, activation = 'relu') %>%
+      layer_dropout(rate=0.2) %>%
+      layer_dense(units = 1)
+
+Now we will compile the data.
+
+    model %>% compile(loss = 'mse',
+                  optimizer = 'rmsprop', 
+                  metrics = 'mae'
+
+After that, we will fit the model to chart the difference of training model prediction with real target value.
+
+    mymodel <- model %>%
+      fit(training,
+          trainingtarget,
+          epochs = 100,
+          batch_size = 32,
+          validation_split = 0.2)
+
+Finally, we will evaluate the model.
+
+    model %>% evaluate(test, testtarget)
+    pred <- model %>% predict(test)
+    mean((testtarget-pred)^2)
+    plot(testtarget, pred)
+
+
+
+
+
+
+
+
+
