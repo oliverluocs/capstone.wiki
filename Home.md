@@ -131,6 +131,7 @@ Finally, we will evaluate the model.
     mean((testtarget-pred)^2)
     plot(testtarget, pred)
 
+Our model achieved ~50% accuracy on the test set
 
 
 
