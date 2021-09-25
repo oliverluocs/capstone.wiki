@@ -120,6 +120,8 @@ Now we will compile the data.
                   optimizer = 'rmsprop', 
                   metrics = 'mae'
 
+## Sample Output
+
 After that, we will fit the model to chart the difference of training model prediction with real target value.
 
     mymodel <- model %>%
