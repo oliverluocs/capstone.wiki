@@ -1,7 +1,7 @@
 ## Overview
 This project was created in order to predict housing prices in the area of Boston MA using The Boston Housing Dataset. To accomplish this goal we will create a neural network and make a model that will accurately predict housing prices. In total, we will create 5 models and select the one that is most accurate. 
 
-## The Boston Housing Dataset
+## Dataset
 
 The Boston Housing Dataset is a derived from information collected by the U.S. Census Service concerning housing in the area of Boston MA. The following describes the dataset columns:
 
