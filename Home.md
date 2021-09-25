@@ -153,7 +153,8 @@ This is the result
 
 Our model achieved ~31% accuracy on the test set
 
-
+## Conclusion
+After evaluating the five models by using Machine Learning (ANN) algorithm, we found out that the models have varying accuracy. 
 
 
 
