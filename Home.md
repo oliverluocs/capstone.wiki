@@ -122,7 +122,7 @@ Now we will compile the data.
 
 After that, we will fit the model to chart the difference of training model prediction with real target value.
 
- ``   mymodel <- model %>%
+    mymodel <- model %>%
       fit(training,
           trainingtarget,
           epochs = 100,
