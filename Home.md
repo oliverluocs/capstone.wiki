@@ -20,7 +20,7 @@ The Boston Housing Dataset is a derived from information collected by the U.S. C
 * LSTAT - % lower status of the population
 * MEDV - Median value of owner-occupied homes in $1000's
 
-## Using ANN Model
+## ANN Model
 
 First, you must have these libraries installed by using the install.packages function.
 
