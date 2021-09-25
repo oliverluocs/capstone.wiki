@@ -122,7 +122,7 @@ Now we will compile the data.
 
 After that, we will fit the model to chart the difference of training model prediction with real target value.
 
-    mymodel <- model %>%
+ ``   mymodel <- model %>%
       fit(training,
           trainingtarget,
           epochs = 100,
@@ -131,12 +131,12 @@ After that, we will fit the model to chart the difference of training model pred
 
 This is the end part of the Epoches
 
-   Epoch 98/100
-      9/9 [==============================] - 0s 22ms/step - loss: 37.0729 - mae: 4.4379 - val_loss: 18.6389 - val_mae: 3.2995
-   Epoch 99/100
-      9/9 [==============================] - 0s 24ms/step - loss: 36.5448 - mae: 4.4792 - val_loss: 20.6232 - val_mae: 3.4995
-   Epoch 100/100
-      9/9 [==============================] - 0s 22ms/step - loss: 32.3001 - mae: 4.1750 - val_loss: 19.3915 - val_mae: 3.5270
+    Epoch 98/100
+       9/9 [==============================] - 0s 22ms/step - loss: 37.0729 - mae: 4.4379 - val_loss: 18.6389 - val_mae: 3.2995
+    Epoch 99/100
+       9/9 [==============================] - 0s 24ms/step - loss: 36.5448 - mae: 4.4792 - val_loss: 20.6232 - val_mae: 3.4995
+    Epoch 100/100
+       9/9 [==============================] - 0s 22ms/step - loss: 32.3001 - mae: 4.1750 - val_loss: 19.3915 - val_mae: 3.5270
 
 Finally, we will evaluate the model.
 
@@ -147,9 +147,9 @@ Finally, we will evaluate the model.
 
 This is the result
 
-   5/5 [==============================] - 0s 1ms/step - loss: 31.1967 - mae: 3.1924
-        loss       mae 
-   31.196722  3.192352 
+    5/5 [==============================] - 0s 1ms/step - loss: 31.1967 - mae: 3.1924
+         loss       mae 
+    31.196722  3.192352 
 
 Our model achieved ~31% accuracy on the test set
 
